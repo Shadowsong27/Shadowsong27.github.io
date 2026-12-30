@@ -20,7 +20,7 @@ A random note on my recent effort to fight attention gates in my harness. Not a 
 
 I'm building a "software factory", agentic-conductor. I only call it that because I genuinely don't have a better word. My friends call it Ring internally. It's the outer harness I talked about in log 4.
 
-Conductor is built to run things async and only prompt me when needed. The hard part is *when is needed*, and what to change when I get it wrong. The gates sit in the idea grill and the delivery chat (which is scoped to one epic), and the Inbox is where they land. See [AI Log 4]({{< relref "ai-log-4-principles" >}}) for the layers, and for why attention is the scarce resource.
+Conductor is built to run things async and only prompt me when needed. The hard part is *when is needed*, and what to change when I get it wrong. The gates sit in the idea grill and the delivery chat (which is scoped to one epic), and the Inbox is where they land. See [AI Log 4](ai-log-4-principles.md) for the layers, and for why attention is the scarce resource.
 
 ## How conductor works, briefly
 
@@ -30,7 +30,7 @@ Only a few fixed server nodes hold authority: route, merge and production. A PR 
 
 I get pulled back in through the **wake loop**. A write to the tracker lands in the change feed, a poller wakes the owner agent of that epic, and the agent either handles it or opens a gate for me. Gates show up in the Inbox with options and a recommended choice. In the diagram, my attention goes to the Operator box, the Gates inside the tracker, and the wake edge that loops back from the daemon to the owner agents.
 
-![Conductor architecture](/img/ai-log-5/conductor-arch.svg)
+![Conductor architecture](diagrams/ai-log-5-conductor-arch.svg)
 
 ## The trust curve
 
@@ -58,6 +58,6 @@ A recent case went the other way. Before an agent starts building, it's supposed
 
 I agree "software factory" doesn't accurately describe what we're building, and I don't have a better word. Software doesn't come off a line like a product leaves a factory. The early 2026 idea of spec in, PR out was naive, and it's the root of the gate problem. If the output were a finished product, I could gate the end and trust the middle. In practice the spec isn't finished when work starts, so I'm still shaping it in the grill and the delivery chat, and that's where the gates belong.
 
-It isn't only the spec that moves. More often than not I get another "great idea" mid-flight and want to detour or rescope. Sometimes that scope creep makes the agents' work better. One example from today: I started with my traditional design thinking, keep the agent and workflow definitions in a git-based config repo and move to a Postgres config store later. Then I realised the agents already write my Alembic migrations, so why not do the Postgres store now? A gate has to survive that kind of change of direction, not only guard a fixed scope. The Factorio analogy in [AI Log 4]({{< relref "ai-log-4-principles" >}}) has the same limit.
+It isn't only the spec that moves. More often than not I get another "great idea" mid-flight and want to detour or rescope. Sometimes that scope creep makes the agents' work better. One example from today: I started with my traditional design thinking, keep the agent and workflow definitions in a git-based config repo and move to a Postgres config store later. Then I realised the agents already write my Alembic migrations, so why not do the Postgres store now? A gate has to survive that kind of change of direction, not only guard a fixed scope. The Factorio analogy in [AI Log 4](ai-log-4-principles.md) has the same limit.
 
 The agent pipeline is not sequential and deterministic at every step. Today conductor is built on structured DAGs, with back edges for loops. But some kinds of tasks are better served by a dynamic, agent-to-agent workflow, and I'm exploring that with friends too. My current thinking is that a dynamic team would run inside one workflow node, while merge and production authority stay in code. Trust can be extended inside the node, and the guarantees stay at its boundary. It's definitely not a CI/CD pipeline. Whether "factory" is an acceptable word remains to be seen. A friend and colleague pointed out that there are humans in a factory too, not just robots. And we all know how unreliable, scope-creeping and creative humans can be, even in a factory.

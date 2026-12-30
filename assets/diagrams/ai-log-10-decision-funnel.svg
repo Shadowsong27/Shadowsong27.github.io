@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Three-layer event funnel: deterministic code, fast 0.6s decision model, and frontier agent or human escalation">
+  <title>Three-Layer Gate Funnel — From ~115 Wake-Ups/Day to ~5–10</title>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="900" height="390" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="450" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Three-Layer Gate Funnel — Cutting ~115 Wake-Ups/Day Down to ~5–10</text>
+  <text x="450" y="47" text-anchor="middle" font-size="11.5" fill="#64748b">Deterministic code strips noise first · Fast 0.6s decision model handles narrow checks · Heavy agents only see real judgment calls</text>
+
+  <!-- ==================== COL 1: INCOMING (x=20..182, y=72..264) ==================== -->
+  <rect x="20" y="72" width="162" height="192" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="91" font-size="10" font-weight="bold" fill="#475569" letter-spacing="0.05em">INCOMING EVENTS</text>
+  <rect x="30" y="100" width="142" height="154" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="101" y="123" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">~115 / day</text>
+  <text x="101" y="139" text-anchor="middle" font-size="10.5" fill="#64748b">Automated wake-ups</text>
+  <line x1="42" y1="149" x2="160" y2="149" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="42" y="167" font-size="10.5" fill="#334155">• Ticket finished</text>
+  <text x="42" y="183" font-size="10.5" fill="#334155">• Build / run failed</text>
+  <text x="42" y="199" font-size="10.5" fill="#334155">• Agent question</text>
+  <text x="42" y="215" font-size="10.5" fill="#334155">• Stalled task</text>
+  <text x="101" y="242" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c">Before: ~500k tok each</text>
+
+  <!-- ==================== COL 2: LAYER 1 CODE (x=226..420, y=72..264) ==================== -->
+  <rect x="226" y="72" width="194" height="192" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="238" y="91" font-size="10" font-weight="bold" fill="#047857" letter-spacing="0.05em">LAYER 1 · CODE (0 ms)</text>
+  <rect x="236" y="100" width="174" height="154" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+  <text x="248" y="121" font-size="12" font-weight="bold" fill="#0f172a">Deterministic Checks</text>
+  <text x="248" y="138" font-size="10" fill="#64748b">Zero tokens · Zero latency</text>
+  <line x1="248" y1="149" x2="398" y2="149" stroke="#d1fae5" stroke-width="1"/>
+  <text x="248" y="167" font-size="10.5" fill="#334155">• Same feature / ref?</text>
+  <text x="248" y="185" font-size="10.5" fill="#334155">• Open failure already?</text>
+  <text x="248" y="203" font-size="10.5" fill="#334155">• Worker still busy?</text>
+  <text x="323" y="242" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">Drops structural noise first</text>
+
+  <!-- Layer 1 Exit Box (x=226..420, y=304..372) -->
+  <rect x="226" y="304" width="194" height="68" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.1"/>
+  <text x="323" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">Dropped at 0 ms</text>
+  <text x="323" y="342" text-anchor="middle" font-size="10.5" fill="#334155">91% of finished-ticket wakes</text>
+  <text x="323" y="358" text-anchor="middle" font-size="10.5" fill="#334155">62% of duplicate failure wakes</text>
+
+  <!-- ==================== COL 3: LAYER 2 DECISION MODEL (x=464..672, y=72..264) ==================== -->
+  <rect x="464" y="72" width="208" height="192" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="476" y="91" font-size="10" font-weight="bold" fill="#1d4ed8" letter-spacing="0.05em">LAYER 2 · DECISION MODEL (~0.6s)</text>
+  <rect x="474" y="100" width="188" height="154" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="486" y="121" font-size="12" font-weight="bold" fill="#0f172a">gemini-decision-2</text>
+  <text x="486" y="138" font-size="10" fill="#64748b">0 output tokens · calibrated probs</text>
+  <line x1="486" y1="149" x2="650" y2="149" stroke="#dbeafe" stroke-width="1"/>
+  <text x="486" y="167" font-size="10.5" fill="#334155">• Match real open question text</text>
+  <text x="486" y="185" font-size="10.5" fill="#334155">• Safe to auto-retry? (&gt;=70%)</text>
+  <text x="486" y="203" font-size="10.5" fill="#334155">• Routine vs. human judgment?</text>
+  <text x="568" y="242" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">Uncertain cases fail closed -&gt;</text>
+
+  <!-- Layer 2 Exit Box (x=464..672, y=304..372) -->
+  <rect x="464" y="304" width="208" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1"/>
+  <text x="568" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">Skipped or Auto-Handled</text>
+  <text x="568" y="342" text-anchor="middle" font-size="10.5" fill="#334155">98.7% irrelevant wakes skipped</text>
+  <text x="568" y="358" text-anchor="middle" font-size="10.5" fill="#334155">98.2% safe auto-retry precision</text>
+
+  <!-- ==================== COL 4: LAYER 3 ESCALATE (x=716..880, y=72..264) ==================== -->
+  <rect x="716" y="72" width="164" height="192" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="728" y="91" font-size="10" font-weight="bold" fill="#b45309" letter-spacing="0.05em">LAYER 3 · ESCALATE</text>
+  <rect x="726" y="100" width="144" height="154" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+  <text x="798" y="123" text-anchor="middle" font-size="16" font-weight="bold" fill="#b45309">~5–10 / day</text>
+  <text x="798" y="139" text-anchor="middle" font-size="10.5" fill="#64748b">Frontier agent / human</text>
+  <line x1="738" y1="149" x2="858" y2="149" stroke="#fef3c7" stroke-width="1"/>
+  <text x="738" y="167" font-size="10.5" fill="#334155">• UI / design calls</text>
+  <text x="738" y="183" font-size="10.5" fill="#334155">• Security boundaries</text>
+  <text x="738" y="199" font-size="10.5" fill="#334155">• Architecture shifts</text>
+  <text x="738" y="215" font-size="10.5" fill="#334155">• Product approvals</text>
+  <text x="798" y="242" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">0% missed safety asks</text>
+
+  <!-- Net Result Pill (x=716..880, y=304..372) -->
+  <rect x="716" y="304" width="164" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+  <text x="798" y="326" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">~85–90% fewer</text>
+  <text x="798" y="344" text-anchor="middle" font-size="10.5" fill="#475569">heavy coordinator</text>
+  <text x="798" y="359" text-anchor="middle" font-size="10.5" fill="#475569">wake-ups per day</text>
+
+  <!-- ==================== ROUTING ARROWS (ZERO CROSSINGS) ==================== -->
+  <!-- Col 1 -> Col 2 -->
+  <path d="M182,172 L222,172" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#arr-slate)"/>
+  <!-- Col 2 -> Col 3 -->
+  <path d="M420,172 L460,172" stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#arr-green)"/>
+  <!-- Col 3 -> Col 4 -->
+  <path d="M672,172 L712,172" stroke="#d97706" stroke-width="1.8" fill="none" marker-end="url(#arr-amber)"/>
+
+  <!-- Layer 1 down to Exit Box -->
+  <path d="M323,264 L323,300" stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#arr-green)"/>
+  <!-- Layer 2 down to Exit Box -->
+  <path d="M568,264 L568,300" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
+</svg>

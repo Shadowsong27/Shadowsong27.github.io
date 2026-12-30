@@ -25,7 +25,7 @@ A harness is not one program. It is a stack of layers around the model, and I wo
 
 When I say "my harness", I mean the whole stack, including the parts I customise rather than write. Where it matters I'll say "agent runtime" or "orchestration" for a specific layer.
 
-![Harness layers](/img/ai-log-4/harness-layers.svg)
+![Harness layers](diagrams/ai-log-4-layers.svg)
 
 ## 1. A harness is a personal thing
 
