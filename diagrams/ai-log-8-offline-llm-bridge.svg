@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Offline LLM Batch Delegation via Airflow, Local Drop-Box, and Sandboxed Desktop AI App">
+  <title>Offline LLM Batch Delegation — Airflow + Local Drop-Box + Desktop AI App</title>
+  <defs>
+    <marker id="b-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="b-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="b-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="900" height="420" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="450" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Offline LLM Batch Delegation — Pure Local Drop-Box Pattern</text>
+  <text x="450" y="47" text-anchor="middle" font-size="11.5" fill="#64748b">Airflow owns retries, timeouts, and scheduling · Desktop AI app runs sandboxed offline work · Zero cloud Drive usage</text>
+
+  <!-- ==================== LEFT: AIRFLOW (x=24..264, y=68..392) ==================== -->
+  <rect x="24" y="68" width="240" height="324" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="38" y="88" font-size="10.5" font-weight="bold" fill="#1d4ed8" letter-spacing="0.05em">AIRFLOW (CONTROL PLANE)</text>
+
+  <!-- Step 1 -->
+  <rect x="38" y="98" width="212" height="84" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="50" y="117" font-size="12" font-weight="bold" fill="#0f172a">1. Stage &amp; Wake</text>
+  <text x="50" y="135" font-size="10.5" fill="#475569">• Export CSV / JSONL / SQLite</text>
+  <text x="50" y="151" font-size="10.5" fill="#475569">• rsync inbox/ + spec.json LAST</text>
+  <text x="50" y="167" font-size="10.5" fill="#475569">• Send 1 plain SMTP email</text>
+
+  <!-- Step 2 -->
+  <rect x="38" y="196" width="212" height="84" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="50" y="215" font-size="12" font-weight="bold" fill="#0f172a">2. Reschedule Sensor</text>
+  <text x="50" y="233" font-size="10.5" fill="#475569">• Holds 0 worker slots</text>
+  <text x="50" y="249" font-size="10.5" fill="#475569">• Polls outbox/result.json</text>
+  <text x="50" y="265" font-size="10.5" fill="#475569">• Owns timeout &amp; retries</text>
+
+  <!-- Step 3 -->
+  <rect x="38" y="294" width="212" height="84" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="50" y="313" font-size="12" font-weight="bold" fill="#0f172a">3. Pull &amp; Publish</text>
+  <text x="50" y="331" font-size="10.5" fill="#475569">• Pull outbox/* via SSH</text>
+  <text x="50" y="347" font-size="10.5" fill="#475569">• Save reports to storage</text>
+  <text x="50" y="363" font-size="10.5" fill="#475569">• Send short summary downstream</text>
+
+  <!-- ==================== CENTER: WAKE + DROP-BOX (x=358..590) ==================== -->
+  <!-- Top: Gmail Wake (y=68..176) -->
+  <rect x="358" y="68" width="232" height="108" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="372" y="88" font-size="10.5" font-weight="bold" fill="#b45309" letter-spacing="0.05em">EVENT WAKE (GMAIL)</text>
+  <rect x="372" y="98" width="204" height="66" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+  <text x="384" y="117" font-size="11" font-family="Courier New, monospace" fill="#92400e">Subject: [bridge] job:&lt;id&gt;</text>
+  <text x="384" y="136" font-size="10.5" fill="#475569">• Plain SMTP self-send</text>
+  <text x="384" y="152" font-size="10.5" font-weight="bold" fill="#047857">• ~30s wake · 0 Drive quota</text>
+
+  <!-- Bottom: Local Connected Folder (y=196..392) -->
+  <rect x="358" y="196" width="232" height="196" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="372" y="216" font-size="10.5" font-weight="bold" fill="#047857" letter-spacing="0.05em">LOCAL CONNECTED FOLDER</text>
+  <rect x="372" y="226" width="204" height="152" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+  <text x="384" y="246" font-size="11.5" font-weight="bold" fill="#0f172a">~/bridge/ (on Mac)</text>
+  <text x="384" y="268" font-size="10.5" font-family="Courier New, monospace" fill="#334155">inbox/&lt;id&gt;/data/*</text>
+  <text x="384" y="285" font-size="10.5" font-family="Courier New, monospace" fill="#1d4ed8">inbox/&lt;id&gt;/spec.json (LAST)</text>
+  <text x="384" y="311" font-size="10.5" font-family="Courier New, monospace" fill="#334155">outbox/&lt;id&gt;/artifacts</text>
+  <text x="384" y="328" font-size="10.5" font-family="Courier New, monospace" fill="#047857">outbox/&lt;id&gt;/result.json</text>
+  <text x="384" y="344" font-size="10" font-family="Courier New, monospace" fill="#047857">(written LAST)</text>
+  <text x="384" y="366" font-size="10" fill="#64748b">Atomic markers · 0 Drive API</text>
+
+  <!-- ==================== RIGHT: DESKTOP AI APP (x=674..876, y=68..392) ==================== -->
+  <rect x="674" y="68" width="202" height="324" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="688" y="88" font-size="10.5" font-weight="bold" fill="#047857" letter-spacing="0.05em">SANDBOXED WORKER</text>
+
+  <rect x="688" y="98" width="174" height="280" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+  <text x="700" y="120" font-size="12" font-weight="bold" fill="#0f172a">Gemini Desktop App</text>
+  <text x="700" y="138" font-size="10.5" fill="#64748b">(always-on Mac)</text>
+
+  <text x="700" y="166" font-size="10.5" fill="#334155">• Tracking task</text>
+  <text x="700" y="182" font-size="10.5" fill="#334155">  (Repeat: Custom)</text>
+  <text x="700" y="206" font-size="10.5" fill="#334155">• Created inside chat</text>
+  <text x="700" y="222" font-size="10.5" fill="#334155">  with folder attached</text>
+  <text x="700" y="246" font-size="10.5" fill="#334155">• Offline stdlib Python</text>
+  <text x="700" y="262" font-size="10.5" fill="#334155">  (csv, json, sqlite3)</text>
+  <text x="700" y="286" font-size="10.5" fill="#334155">• No LAN · No API</text>
+  <text x="700" y="310" font-size="10.5" font-weight="bold" fill="#047857">• Separate quota pool</text>
+  <text x="700" y="334" font-size="10.5" fill="#475569">• Runs silently with</text>
+  <text x="700" y="350" font-size="10.5" fill="#475569">  zero prompts</text>
+
+  <!-- ==================== ROUTING ARROWS (ZERO CROSSINGS) ==================== -->
+  <!-- 1. Airflow Step 1 -> Gmail Wake (y=124) -->
+  <path d="M250,124 L368,124" stroke="#d97706" stroke-width="1.6" fill="none" marker-end="url(#b-amber)"/>
+  <rect x="272" y="106" width="76" height="16" rx="3" fill="#ffffff"/>
+  <text x="310" y="118" text-anchor="middle" font-size="10" font-weight="bold" fill="#b45309">SMTP ping</text>
+
+  <!-- 2. Gmail Wake -> Desktop App (y=124) -->
+  <path d="M576,124 L684,124" stroke="#d97706" stroke-width="1.6" fill="none" marker-end="url(#b-amber)"/>
+  <rect x="596" y="106" width="72" height="16" rx="3" fill="#ffffff"/>
+  <text x="632" y="118" text-anchor="middle" font-size="10" font-weight="bold" fill="#b45309">wakes (~30s)</text>
+
+  <!-- 3. Airflow Step 1 -> Local Folder (y=164 -> down at x=310 -> y=236 -> right) -->
+  <path d="M250,164 L310,164 L310,236 L368,236" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#b-blue)"/>
+  <rect x="274" y="182" width="72" height="16" rx="3" fill="#ffffff"/>
+  <text x="310" y="194" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">SSH rsync</text>
+
+  <!-- 4. Airflow Step 2 -> Local Folder (y=266, dashed) -->
+  <path d="M250,266 L368,266" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#b-blue)"/>
+  <rect x="272" y="248" width="76" height="16" rx="3" fill="#ffffff"/>
+  <text x="310" y="260" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">poll status</text>
+
+  <!-- 5. Local Folder -> Airflow Step 3 (y=336) -->
+  <path d="M372,336 L254,336" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#b-green)"/>
+  <rect x="274" y="318" width="72" height="16" rx="3" fill="#ffffff"/>
+  <text x="310" y="330" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">SSH pull</text>
+
+  <!-- 6. Desktop App <-> Local Folder (y=298) -->
+  <path d="M580,298 L684,298" stroke="#059669" stroke-width="1.6" fill="none" marker-start="url(#b-green)" marker-end="url(#b-green)"/>
+  <rect x="598" y="280" width="68" height="16" rx="3" fill="#ffffff"/>
+  <text x="632" y="292" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">local R/W</text>
+</svg>
